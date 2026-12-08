@@ -13,7 +13,7 @@
    PICTURE: the playable game itself, large, at the top of each page
    COLOUR and TYPE: black and dark grey ground, white text, pastel magenta and sage cards; Bricolage Grotesque, Inter, Space Mono
    LAYOUT: sticky nav, cartridge grid, library with filters, compare side by side */
-:root{color-scheme:dark;--bk:#111111;--dg:#2A2A2A;--line:#3A3A3A;--wh:#FFFFFF;--mg:#F3A6D2;--sg:#A7C4A0;--mut:#C4C4C4}
+:root{color-scheme:dark;--bk:#111111;--dg:#2A2A2A;--line:#3A3A3A;--wh:#FFFFFF;--mg:#F3A6D2;--mg2:#FAD6EA;--sg:#A7C4A0;--sg2:#D7E5D2;--mut:#C4C4C4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bk);color:var(--wh);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -54,14 +54,15 @@ main{min-height:70vh}
 .lede{font-size:18px;max-width:620px;color:var(--wh)}
 .prog{background:var(--dg);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mg);transition:width .4s}
-.stats{display:flex;gap:10px;flex-wrap:wrap}.stats span{border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stats span{border:2px solid var(--sg2);color:var(--sg2);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
 .carts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .cart{border-radius:22px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:300px;color:var(--bk);transition:transform .2s}
 .cart:hover{transform:translateY(-4px) rotate(-.6deg)}
 .cart .scr{height:120px;border-radius:14px;background:rgba(17,17,17,.1);display:flex;align-items:center;justify-content:center}
 .cart h2{font-size:28px}.cart p{margin:0;font-size:15px}
 .cart .who{margin-top:auto}.done{background:var(--bk);color:var(--wh);padding:2px 9px;border-radius:999px}
-.c-mg{background:var(--mg)}.c-sg{background:var(--sg)}.c-wh{background:var(--wh)}
+.c-mg{background:var(--mg)}.c-sg{background:var(--sg)}.c-wh{background:var(--wh)}.c-sg2{background:var(--sg2)}
+.c-mg .scr{background:var(--mg2)}.c-sg .scr{background:var(--sg2)}.c-wh .scr{background:#EDEDED}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .panel{background:var(--dg);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;text-decoration:none}
 .panel h2{font-size:30px}
@@ -71,19 +72,19 @@ footer{border-top:1px solid var(--line);margin-top:40px}footer .wrap{padding-blo
 </style>
 
 <style>
-.game{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.game{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
 .game h1{font-size:clamp(40px,6vw,72px);line-height:.94}
 .task{background:var(--wh);color:var(--bk);border-radius:14px;padding:14px 18px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px}
-.seg{display:inline-flex;background:var(--dg);padding:5px;border-radius:999px;gap:4px;flex-wrap:wrap}
-.seg button{border:0;background:transparent;color:var(--wh);padding:11px 18px;border-radius:999px;font-weight:700;min-height:44px}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;max-width:100%;align-self:flex-start;justify-self:start;background:var(--dg);padding:5px;border-radius:999px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--wh);padding:11px 22px;text-align:center;white-space:nowrap;border-radius:999px;font-weight:700;min-height:44px}
 .seg button[aria-pressed=true]{background:var(--mg);color:var(--bk)}
 .msg{background:var(--dg);border-radius:16px;padding:16px 18px;font-size:17px}
-.msg b{display:block;font-family:'Space Mono',monospace;font-size:12px;color:var(--sg);margin-bottom:4px}
+.msg b{display:block;font-family:'Space Mono',monospace;font-size:12px;color:var(--sg2);margin-bottom:4px}
 .stage{background:var(--dg);border-radius:28px;min-height:460px;padding:28px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .mock{width:min(440px,100%);background:var(--wh);color:var(--bk);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.mock .ph{height:90px;background:#EDEDED;border-radius:8px}
+.mock .ph{display:flex;flex-direction:column;gap:9px;padding:6px 0}.mock .ph i{display:block;height:9px;background:#DADADA;border-radius:5px}
 .btn{border:0;border-radius:999px;padding:13px 22px;font-weight:700;min-height:46px}
-.b-mg{background:var(--mg);color:var(--bk)}.b-sg{background:var(--sg);color:var(--bk)}.b-wh{background:var(--wh);color:var(--bk)}.b-ol{background:transparent;color:inherit;border:2px solid currentColor}
+.b-mg{background:var(--mg);color:var(--bk)}.b-sg2{background:var(--sg2);color:var(--bk)}.b-sg{background:var(--sg);color:var(--bk)}.b-wh{background:var(--wh);color:var(--bk)}.b-ol{background:transparent;color:inherit;border:2px solid currentColor}
 .sticker{position:absolute;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;padding:8px 14px;transform:rotate(8deg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .said{margin-top:8px}
@@ -111,11 +112,22 @@ footer{border-top:1px solid var(--line);margin-top:40px}footer .wrap{padding-blo
 .sec{background:var(--dg);border-radius:18px;padding:20px}
 .lbl{display:block;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--sg);margin-bottom:6px}
 .detail{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:28px}
+.menus{align-items:start;gap:10px;width:100%}
+.mock.menu{text-align:left;border:0;cursor:pointer;padding:16px 14px;gap:7px;font:inherit;color:var(--bk)}
+.mock.menu:hover,.mock.menu:focus-visible{outline:4px solid var(--mg);outline-offset:3px}
+.menu .mlab{font-size:10px;color:#777}.menu .mname{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;letter-spacing:.12em;text-align:center}
+.menu .msec{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:#777;border-bottom:1px solid #E2E2E2;padding:6px 0 3px}
+.menu .mitem{display:flex;flex-direction:column;gap:4px}.menu .mrow{display:flex;align-items:center;gap:6px;font-size:13px}
+.menu .mdots{flex:1;border-bottom:1px dotted #BDBDBD;transform:translateY(-3px)}
+.menu .ml{display:flex;flex-direction:column;gap:4px}.menu .ml i{display:block;height:5px;background:#DADADA;border-radius:3px}
+.menu .mpic{width:30px;height:30px;border-radius:6px;background:#E6E6E6;flex:none}
+.menu .mic{font-size:10px;color:#a3004f;font-weight:700}.menu .mtag{font-family:'Space Mono',monospace;font-size:8px;background:var(--mg2);padding:1px 5px;border-radius:4px}
+.menu .mside{display:flex;flex-direction:column;align-items:flex-end;font-size:10px;color:#595959;line-height:1.2}.menu .mside b{font-size:13px;color:#111}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pick{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
 .pick label{flex:1 1 300px;display:flex;flex-direction:column;gap:4px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700}
 .pick select{background:var(--dg);color:var(--wh);border:2px solid var(--line);border-radius:12px;padding:10px;font:16px Inter,sans-serif;min-height:46px;max-width:100%}
-.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--wh);color:var(--bk);border-radius:20px;padding:22px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--sg2);color:var(--bk);border-radius:20px;padding:22px}
 .pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .pair{background:var(--dg);border:2px solid transparent;border-radius:16px;padding:14px;text-align:left;color:var(--wh)}
 .pair[aria-pressed=true]{border-color:var(--mg)}
@@ -137,10 +149,10 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T = {
   1:{n:'It is the design, not you',s:'Design, not you',c:'mg',g:'door'},
-  2:{n:'Simple is not empty',s:'Simple',c:'sg',g:'declutter'},
-  3:{n:'Look and feel',s:'UX and UI',c:'wh',g:'sort'},
+  2:{n:'Simple is not empty',s:'Simple',c:'wh',g:'declutter'},
+  3:{n:'Look and feel',s:'UX and UI',c:'sg',g:'sort'},
   4:{n:'Keep it familiar',s:'Familiar',c:'mg',g:'icons'},
-  5:{n:'Easy depends on culture',s:'Culture',c:'sg',g:'menu'}
+  5:{n:'Easy depends on culture',s:'Culture',c:'wh',g:'menu'}
 };
 const ICON = {
   1:'<svg aria-hidden="true" width="54" height="72" viewBox="0 0 54 72" fill="none" stroke="#111" stroke-width="4"><rect x="4" y="4" width="46" height="64" rx="2"/><rect x="36" y="30" width="6" height="14" fill="#111"/></svg>',
@@ -151,12 +163,12 @@ const ICON = {
   stove:'<svg aria-hidden="true" width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#111" stroke-width="4"><circle cx="30" cy="22" r="14"/><circle cx="80" cy="22" r="14"/><circle cx="30" cy="58" r="14" fill="#F3A6D2"/><circle cx="80" cy="58" r="14"/></svg>'
 };
 const GAMES = [
-  {id:'door',t:1,title:'Fix this door',how:'Save an essay draft on a confusing screen, then on a clear one. Count your guesses.'},
-  {id:'declutter',t:2,title:'Declutter',how:'Remove the clutter from a screen. Remove too much and it stops working.'},
+  {id:'door',t:1,title:'Fix this "door"',how:'Save an essay draft on a confusing screen, then on a clear one. Count your guesses.'},
+  {id:'declutter',t:2,title:'Declutter',how:'Clean up a tutoring app home screen. Some things that look extra actually matter.'},
   {id:'sort',t:3,title:'Potato or mash?',how:'Sort ten words into UI or UX, using Valerie\'s lists.'},
   {id:'icons',t:4,title:'Guess the icon',how:'See an icon, guess what it does on screen, then see what it borrows from.'},
   {id:'menu',t:5,title:'Which menu?',how:'Pick the menu you would rather order from, then see how the class split.'},
-  {id:'stove',t:1,c:'wh',icon:'stove',title:'The stove puzzle',how:'Burners in a square, knobs in a row. Light the right one, then try knobs that match.'}
+  {id:'stove',t:1,c:'sg',icon:'stove',title:'The stove puzzle',how:'Burners in a square, knobs in a row. Light the right one, then try knobs that match.'}
 ];
 let played = [];
 try { played = JSON.parse(localStorage.getItem('vcs-played') || '[]'); } catch (e) { played = []; }
@@ -181,14 +193,15 @@ function home(){
     </div>
     <div class="prog"><span>Your progress: <strong>${n} of ${GAMES.length} played</strong></span><div class="bar"><i style="width:${n/GAMES.length*100}%"></i></div><span style="color:var(--mut);font-size:14px">${n===GAMES.length?'All six done. Browse the library to see every response.':'Progress is saved in this browser only.'}</span></div>
   </section>
-  <section class="carts" aria-label="Games">${GAMES.map(g=>`<a class="cart c-${g.c||T[g.t].c}" href="#play-${g.id}">
-    <span class="mono" style="display:flex;justify-content:space-between"><span>0${g.t} · ${esc(T[g.t].n.toUpperCase())}</span>${played.includes(g.id)?'<span class="done">PLAYED</span>':''}</span>
+  <section class="carts" aria-label="Games">${GAMES.map((g,gi)=>`<a class="cart c-${g.c||T[g.t].c}" href="#play-${g.id}">
+    <span class="mono" style="display:flex;justify-content:space-between"><span>0${gi+1} · ${esc(T[g.t].n.toUpperCase())}</span>${played.includes(g.id)?'<span class="done">PLAYED</span>':''}</span>
     <span class="scr">${ICON[g.icon||g.t]}</span><h2>${esc(g.title)}</h2><p>${esc(g.how)}</p>
     <span class="mono who">FROM ${esc(whoOf(g.t).slice(0,4).join(', ').toUpperCase())}${whoOf(g.t).length>4?' AND MORE':''}</span></a>`).join('')}</section>
   <section class="band split">
     <a class="panel" href="#library"><span class="lbl">THE LIBRARY</span><h2>Every response, sorted</h2><p style="margin:0">All ${NR} responses, filterable by subtopic, week and before or after class, with full text and citations.</p><span class="btn b-mg" style="align-self:flex-start">Open the library</span></a>
     <a class="panel" href="#compare"><span class="lbl">COMPARE</span><h2>Where we agreed and disagreed</h2><p style="margin:0">Put two responses side by side, like Andrea and Felix, who wrote down the potato analogy in opposite ways.</p><span class="btn b-sg" style="align-self:flex-start">Compare responses</span></a>
-  </section>`;
+  </section>
+  <p style="text-align:center;margin:0 0 10px"><a href="#more-demos" class="btn b-ol mono" style="display:inline-block;text-decoration:none;color:var(--sg2);padding:10px 18px">More interface demos, ${DEMOS.length} extra games</a></p>`;
 }
 
 function saidBlock(t){
@@ -200,18 +213,20 @@ function saidBlock(t){
 function gameShell(g, left, stageHtml){
   return `<section class="band game"><div style="display:flex;flex-direction:column;gap:18px">
     <a href="#home" style="font-size:15px">Back to the arcade</a>
-    <span class="mono" style="color:var(--${T[g.t].c==='wh'?'mg':T[g.t].c})">LESSON 0${g.t} · ${esc(T[g.t].n.toUpperCase())}</span>
+    <span class="mono" style="color:var(--${T[g.t].c==='wh'?'mg':T[g.t].c})">GAME 0${GAMES.indexOf(g)+1} · ${esc(T[g.t].n.toUpperCase())}</span>
     <h1>${esc(g.title)}</h1>${left}</div><div class="stage" id="stage">${stageHtml}</div></section>${saidBlock(g.t)}`;
 }
 
-/* Game 1: Fix this door */
-const G1 = {mode:'bad', msg:'Start with the bad door. Where would you click to save?', guesses:0};
+/* Game 1: Fix this "door" */
+const LINES = '<div class="ph" aria-hidden="true"><i style="width:96%"></i><i style="width:88%"></i><i style="width:62%"></i></div>';
+const G1 = {mode:'bad', msg:'Start with the bad door. Where would you click to save?', guesses:0, menu:false, trap:0};
 function g1Stage(){
-  if (G1.mode==='bad') return `<div class="mock" style="transform:rotate(-2deg)"><strong style="font-size:21px">My essay draft</strong><span style="color:#6b6b6b">Last edited 2 hours ago</span><div class="ph"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center"><button data-act="g1-done" style="background:none;border:0;color:#6b6b6b;min-height:44px;padding:0">done</button>
-    <button data-act="g1-dots" aria-label="More options" style="background:none;border:0;min-width:44px;min-height:44px"><svg aria-hidden="true" width="22" height="4"><circle cx="2" cy="2" r="2" fill="#999"/><circle cx="11" cy="2" r="2" fill="#999"/><circle cx="20" cy="2" r="2" fill="#999"/></svg></button></div></div>
+  if (G1.mode==='bad') return `<div class="mock"><strong style="font-size:21px">My essay draft</strong><span style="color:#6b6b6b">Last edited 2 hours ago</span>${LINES}
+    <div style="display:flex;justify-content:space-between;align-items:center;position:relative"><button data-act="g1-done" style="background:none;border:0;color:#6b6b6b;min-height:44px;padding:0">done</button>
+    <button data-act="g1-dots" aria-label="More options" aria-expanded="${G1.menu}" style="background:none;border:0;min-width:44px;min-height:44px"><svg aria-hidden="true" width="22" height="4"><circle cx="2" cy="2" r="2" fill="#999"/><circle cx="11" cy="2" r="2" fill="#999"/><circle cx="20" cy="2" r="2" fill="#999"/></svg></button>
+    ${G1.menu?`<div style="position:absolute;right:0;bottom:46px;background:#fff;border:1px solid #ddd;border-radius:8px;padding:4px;display:flex;gap:1px;box-shadow:0 8px 20px rgba(0,0,0,.15)"><button data-act="g1-msave" style="background:#f2f2f2;border:0;font-size:11px;padding:4px 8px;color:#555">Save</button></div>`:''}</div></div>
     <span class="sticker c-mg" style="top:28px;right:28px;color:#111;font-size:44px">?</span><span class="sticker" style="bottom:36px;left:28px;background:#111;color:#fff;transform:rotate(-6deg)">PUSH? PULL?</span>`;
-  return `<div class="mock"><strong style="font-size:21px">My essay draft</strong><span style="color:#595959">Last edited 2 hours ago</span><div class="ph"></div>
+  return `<div class="mock"><strong style="font-size:21px">My essay draft</strong><span style="color:#595959">Last edited 2 hours ago</span>${LINES}
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="g1-save" style="background:#111;color:#fff">Save draft</button><button class="btn b-ol" data-act="g1-undo">Undo last change</button></div></div>
     <span class="sticker c-sg" style="top:28px;right:28px;color:#111;transform:rotate(4deg)">NO SIGN NEEDED</span>`;
 }
@@ -222,27 +237,39 @@ function g1(){
     <p class="mono" style="font-size:16px;margin:0">GUESSES ON THE BAD DOOR: ${G1.guesses}</p>`, g1Stage());
 }
 
-/* Game 2: Declutter */
+/* Game 2: Declutter a tutoring app */
 const G2_ITEMS = [
-  {id:'promo',label:'Pop up: Try Pro free for 7 days!',clutter:true},
-  {id:'title',label:'My essay draft',need:'the title tells you what you are working on'},
-  {id:'banner',label:'Banner ad: 40% off headphones',clutter:true},
-  {id:'text',label:'Your essay text',need:'the essay is the whole point'},
-  {id:'badges',label:'You earned 3 new badges',clutter:true},
-  {id:'tip',label:'Tip of the day: try dark mode',clutter:true},
-  {id:'save',label:'Save draft',need:'people need a way to save'},
-  {id:'share',label:'Share to 6 apps',clutter:true},
-  {id:'undo',label:'Undo',need:'undo makes it safe to explore'}
+  {id:'head',label:'Tutorly · Hi, Sam',kind:'head',need:'the name and greeting tell you you are in the right place'},
+  {id:'streak',label:'12 day streak! Keep it going',kind:'chip',clutter:'A streak keeps you opening the app. It does not get you to your session.'},
+  {id:'next',label:'Next session: Algebra with Ms. Lee · Thu 4:00 pm',kind:'card',need:'this is the reason you opened the app'},
+  {id:'join',label:'Join session',kind:'primary',need:'without it you cannot get into your lesson'},
+  {id:'quiz',label:'Try today\'s bonus quiz',kind:'row',clutter:'Tempting, but it competes with the session you came for. It belongs one tap away.'},
+  {id:'hw',label:'Homework due Friday: 2 tasks',kind:'chip',need:'homework due this week is exactly what a student needs to see'},
+  {id:'leader',label:'Leaderboard: you are #48 this week',kind:'row',clutter:'Ranking students against each other is not why you opened the app.'},
+  {id:'msg',label:'Message your tutor',kind:'row',need:'you need a quick way to reach Ms. Lee if you are running late'},
+  {id:'browse',label:'Browse 2,000 more tutors',kind:'row',clutter:'You already have a tutor. Browsing belongs in a menu, not on your home screen.'},
+  {id:'refer',label:'Refer a friend, get $10',kind:'row',clutter:'Good for the company, not for you right now.'},
+  {id:'rate',label:'Enjoying Tutorly? Rate us 5 stars',kind:'chip',clutter:'Asking for a rating before you have even started just gets in the way.'},
+  {id:'help',label:'Help',kind:'link',need:'people need a way out when they are stuck'}
 ];
-const G2 = {gone:[], msg:'Tap anything that does not help you write and save your essay.', won:false};
+const G2 = {gone:[], msg:'You opened the app to join today\'s lesson. Tap anything that does not help with that.', won:false};
+function g2Item(i){
+  const base = 'border:1px dashed #cfcfcf;border-radius:10px;min-height:40px;text-align:left;font-family:inherit;';
+  if (i.kind==='head') return `<button data-act="g2-rm" data-id="${i.id}" style="${base}background:#fff;color:#111;padding:6px 10px;font-weight:800;font-size:18px">${esc(i.label)}</button>`;
+  if (i.kind==='card') return `<button data-act="g2-rm" data-id="${i.id}" style="${base}background:var(--sg2);color:#111;padding:12px;font-weight:600">${esc(i.label)}</button>`;
+  if (i.kind==='primary') return `<button data-act="g2-rm" data-id="${i.id}" style="${base}background:#111;color:#fff;padding:11px;font-weight:700;text-align:center">${esc(i.label)}</button>`;
+  if (i.kind==='chip') return `<button data-act="g2-rm" data-id="${i.id}" style="${base}background:var(--mg2);color:#111;padding:8px 10px;font-size:13px;font-weight:600">${esc(i.label)}</button>`;
+  if (i.kind==='link') return `<button data-act="g2-rm" data-id="${i.id}" style="${base}background:#fff;color:#111;padding:6px 10px;text-decoration:underline;font-size:13px;align-self:flex-start">${esc(i.label)}</button>`;
+  return `<button data-act="g2-rm" data-id="${i.id}" style="${base}background:#F5F5F5;color:#111;padding:10px 12px;font-size:14px">${esc(i.label)}</button>`;
+}
 function g2Stage(){
   const left = G2_ITEMS.filter(i=>!G2.gone.includes(i.id));
-  return `<div class="mock" style="gap:8px">${left.map(i=>`<button data-act="g2-rm" data-id="${i.id}" style="text-align:left;border:2px dashed ${i.clutter?'#F3A6D2':'#ddd'};background:${i.id==='save'?'#111':'#fff'};color:${i.id==='save'?'#fff':'#111'};border-radius:10px;padding:${i.id==='text'?'28px 12px':'10px 12px'};font-weight:${i.id==='title'?800:500};min-height:44px">${esc(i.label)}</button>`).join('')}
+  return `<div class="mock" style="gap:7px;width:min(400px,100%)">${left.map(g2Item).join('')}
   ${left.length===0?'<p style="margin:0">Nothing left. That is minimalism, not simplicity.</p>':''}</div>`;
 }
 function g2(){
   const clutterLeft = G2_ITEMS.filter(i=>i.clutter && !G2.gone.includes(i.id)).length;
-  return gameShell(GAMES[1], `<p class="lede" style="margin:0">Fan Lin and Crystal both picked Apple's line: simplicity is not minimalism. Clear the clutter, but keep what people need.</p>
+  return gameShell(GAMES[1], `<p class="lede" style="margin:0">You are a student opening a tutoring app to join today's lesson. Fan Lin and Crystal both picked Apple's line: simplicity is not minimalism. Clear the home screen, but careful: some things that look extra actually matter.</p>
     <div class="msg" aria-live="polite"><b>${G2.won?'YOU DID IT':'WHAT JUST HAPPENED'}</b>${esc(G2.msg)}</div>
     <p class="mono" style="font-size:16px;margin:0">CLUTTER LEFT: ${clutterLeft}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn b-sg" data-act="g2-undo" ${G2.gone.length?'':'disabled'}>Undo last removal</button><button class="btn b-ol" data-act="g2-reset">Start over</button></div>`, g2Stage());
@@ -267,6 +294,7 @@ const G4 = [
   {svg:'<path d="M14 16 h36 M26 16 v-6 h12 v6 M18 16 l3 40 h22 l3 -40 M28 24 v24 M36 24 v24"/>',opts:['Delete files','Recycle paper','Switch off'],a:0,why:'It borrows throwing something away. Simrin pointed to the Mac trash can.'},
   {svg:'<path d="M14 46 h36 a10 10 0 0 0 -2 -20 a14 14 0 0 0 -26 -2 a10 10 0 0 0 -8 22 z"/>',opts:['Check the weather','Store files online','Airplane mode'],a:1,why:'Far away, always visible, grows and shrinks. Jun Hee went from confused to convinced.'},
   {svg:'<rect x="8" y="10" width="48" height="44" rx="3"/><circle cx="32" cy="32" r="10"/><path d="M32 22 v20 M22 32 h20"/>',opts:['Encrypt your disk','Open the bank app','Set a timer'],a:0,why:'Vaults guard what matters most. Andrew brought up FileVault in class.'},
+  {svg:'<rect x="24" y="24" width="16" height="16"/><circle cx="18" cy="18" r="6"/><circle cx="46" cy="18" r="6"/><circle cx="18" cy="46" r="6"/><circle cx="46" cy="46" r="6"/>',opts:['Loop or repeat','Command key on a Mac','Place of interest'],a:1,why:'It is the Mac Command key, yet its shape comes from an old Swedish sign for a place of interest. Nothing about it says command, so people only know it by memorising it. A metaphor only works if you share the original.'},
   {svg:'<path d="M6 18 h20 l6 6 h26 v30 h-52 z"/>',opts:['A paper bill','A group of files','A drawer to close'],a:1,why:'Gia: files and folders make a computer human enough to understand.'},
   {svg:'<path d="M8 20 h12 l4 -6 h16 l4 6 h12 v32 h-48 z"/><circle cx="32" cy="36" r="10"/>',opts:['Take a photo','Print a page','Record a call'],a:0,why:'Most of us never used a camera like this, yet everyone knows it. Simrin listed camera icons.'},
   {svg:'<path d="M12 18 h40 M12 32 h40 M12 46 h40"/>',opts:['Make text bold','Open the menu','Show a list'],a:1,why:'Three lines now mean menu almost everywhere. Juliette and Jasmine: change a familiar element like this and people get frustrated.'}
@@ -286,11 +314,23 @@ function g4(){
 }
 
 /* Game 5: Which menu */
+const ML = (w1,w2) => `<span class="ml" aria-hidden="true"><i style="width:${w1}%"></i><i style="width:${w2}%"></i></span>`;
+const MENU_SEC = [['NOODLES',['Ramen','Udon','Soba']],['SMALL PLATES',['Gyoza','Edamame']]];
+function menuA(){
+  return `<button data-act="g5-a" data-v="simple" class="mock menu" aria-label="Menu A, the minimal menu"><span class="mono mlab">MENU A</span><span class="mname">KURO</span>
+    ${MENU_SEC.map(([h,items])=>`<span class="msec">${h}</span>${items.map((d,i)=>`<span class="mitem"><span class="mrow"><strong>${d}</strong><span class="mdots"></span><span>$</span></span>${ML(88,55+i*9)}</span>`).join('')}`).join('')}</button>`;
+}
+function menuB(){
+  const tag = {Ramen:'CHEF\'S PICK',Gyoza:'POPULAR'}, ic = {Ramen:'🌶',Udon:'V',Soba:'GF',Gyoza:'',Edamame:'V GF'};
+  return `<button data-act="g5-a" data-v="full" class="mock menu" aria-label="Menu B, the detailed menu"><span class="mono mlab">MENU B</span><span class="mname" style="text-align:left">Kuro Noodle Bar</span><span class="ml" aria-hidden="true"><i style="width:80%"></i></span>
+    ${MENU_SEC.map(([h,items])=>`<span class="msec">${h}</span>${items.map((d,i)=>`<span class="mitem"><span class="mrow"><span class="mpic"></span><span style="flex:1;min-width:0"><strong>${d}</strong> <span class="mic">${ic[d]}</span>${tag[d]?`<br><span class="mtag">${tag[d]}</span>`:''}</span><span class="mside"><b>$</b><span>Cals</span></span></span>${ML(92,60+i*8)}</span>`).join('')}`).join('')}
+    <span class="mono" style="font-size:9px;color:#777">🌶 SPICY · V VEGETARIAN · GF GLUTEN FREE</span></button>`;
+}
+
 const G5 = {step:0, a:null, b:null};
 function g5Stage(){
   if (G5.step===0) return `<div style="width:100%;display:flex;flex-direction:column;gap:16px"><p style="margin:0;font-weight:600;text-align:center">You are hungry and in a hurry. Which menu would you order from?</p>
-    <div class="cmp"><button data-act="g5-a" data-v="simple" class="mock" style="text-align:left;border:0;cursor:pointer"><span class="mono">MENU A</span><strong>Ramen</strong><strong>Udon</strong><strong>Gyoza</strong><strong>Rice bowl</strong></button>
-    <button data-act="g5-a" data-v="full" class="mock" style="text-align:left;border:0;cursor:pointer;gap:8px"><span class="mono">MENU B</span>${['Ramen','Udon','Gyoza'].map(d=>`<span style="display:flex;gap:10px;align-items:center"><span style="width:44px;height:34px;background:#EDEDED;border-radius:6px;flex:none" aria-hidden="true"></span><span><strong>${d}</strong><br><span style="font-size:13px">Photo, price, allergens, calories</span></span></span>`).join('')}</button></div></div>`;
+    <div class="cmp menus">${menuA()}${menuB()}</div></div>`;
   if (G5.step===1) return `<div style="display:flex;flex-direction:column;gap:14px;max-width:520px"><p class="quote" style="font-size:28px">You picked menu ${G5.a==='simple'?'A, the short list':'B, the detailed one'}.</p>
     <p style="margin:0">Simrin noticed that in the West a convenient menu is short, but in Japan it shows a photo of every dish with full details. Crystal thought she preferred sleek menus, then realised she looks up photos anyway. Linzhuo prefers clear and simple, and finds clutter frustrating.</p>
     <p style="margin:0;font-weight:600">Next: Apple Pay is convenient because...</p><div class="chips"><button class="btn b-mg" data-act="g5-b" data-v="me">I spend less effort</button><button class="btn b-sg" data-act="g5-b" data-v="others">I do not hold up the line</button></div></div>`;
@@ -412,12 +452,206 @@ function essay(){
   <p><a href="#library" class="btn b-mg" style="display:inline-block;text-decoration:none">Read all ${NR} responses</a></p></section>`;
 }
 
+/* ---------- Extra demos (not from class) ---------- */
+const PRI='background:#111;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;min-height:44px';
+const SEC='background:#fff;color:#111;border:2px solid #111;border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px';
+const ROW='display:flex;justify-content:space-between;align-items:center;gap:10px;background:#F5F5F5;border:0;border-radius:10px;padding:10px 12px;width:100%;text-align:left;color:#111;min-height:44px';
+const hb = (txt, hit, st, msg) => `<button data-hit="${hit}"${msg?` data-msg="${esc(msg)}"`:''} style="${st}">${txt}</button>`;
+const card2 = (inner, missMsg) => `<div class="mock" data-hit="miss" data-msg="${esc(missMsg||'Nothing there. Keep looking.')}">${inner}</div>`;
+const AB = ['M4 12c4-8 12-8 16 0','M5 5l14 14M5 19l14-14','M12 3l9 18H3z','M4 8h16M4 16h16M8 4v16','M12 3a9 9 0 1 0 0.1 0'];
+const abs = (k) => `<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="${AB[k]}"/></svg>`;
+const SM='font-size:12px;color:#595959';
+const TINY='background:none;border:0;font-size:10px;color:#777;padding:1px 2px;min-height:0;line-height:1';
+const KEY='background:#fff;border:0;border-radius:6px;box-shadow:0 1px 0 #8a8a8a;padding:9px 0;font-weight:600;color:#111;font-size:14px;min-width:0';
+const CHIP='background:var(--sg2);color:#111;border:0;border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px';
+const lbl = t => `<span class="mono" style="font-size:11px;letter-spacing:.06em;color:#595959">${t}</span>`;
+const kb = (rows, fn) => `<div style="background:#D1D3D9;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px">${rows.map(r=>`<div style="display:grid;grid-template-columns:repeat(${r.length},1fr);gap:5px">${r.map(fn).join('')}</div>`).join('')}</div>`;
+const field = (v, ph) => `<div style="border:2px solid #111;border-radius:10px;padding:10px 12px;font-weight:600;min-height:44px">${v||`<span style="color:#999">${ph||''}</span>`}</div>`;
+const DEMOS = [
+ {t:'Tiny target', p:'Fitts\'s law', src:'Every lesson app', task:'Go to the next lesson.',
+  why:'Big targets in easy reach get hit faster. Keep the main action large, and move the opposite action away so a slip cannot undo your progress.',
+  bad:(st)=>card2(`<strong>Lesson 3 of 8</strong>${LINES}<div style="display:flex;justify-content:flex-end">${hb('back','miss',TINY,'That was Back. The two links are touching, so your tap landed on the wrong one.')}${hb('next',st?'win':'trap',TINY,'That took you back to lesson 2. Back and Next are tiny and touching, so the tap landed on Back. Try again.')}</div>`,'Missed. The links are tiny and squeezed into the corner.'),
+  good:()=>card2(`<div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:20px">Lesson 3 of 8</strong>${hb('Back','miss','background:none;border:0;font-size:12px;color:#595959;padding:8px 0 8px 14px','That is Back, parked in the corner where a slip will not hit it.')}</div>${LINES}${LINES}${hb('Next lesson','win',PRI+';width:100%')}`)},
+
+ {t:'The code finds you', p:'Bring the info to the person', src:'Apple iOS, security code autofill', task:'Log in with the 6 digit code that was just texted to you.',
+  why:'iOS spots the code in your texts and offers it right above the keyboard. No app switching, no memorising, no typos. The best step is the one you never have to take.',
+  bad:(st)=> st===0 ? card2(`<strong>Enter your code</strong>${field('','6 digit code')}${hb('Switch to Messages','next',SEC,'You left the app to find the code. Try to remember it.')}`)
+    : st===1 ? card2(`${lbl('MESSAGES')}<div style="background:#E9E9EB;border-radius:16px;padding:12px 14px">Your Tutorly code is <strong>482 913</strong>. Do not share it.</div>${hb('Go back to the app','next',SEC,'Back in the app. Did you remember it?')}`)
+    : card2(`<strong>Enter your code</strong>${lbl('WHICH ONE WAS IT?')}${['482 931','428 913','482 913'].map(c=>hb(c,c==='482 913'?'win':'miss',ROW,'Wrong code. Switching apps made you rely on memory.')).join('')}`),
+  good:()=>card2(`<strong>Enter your code</strong>${field('','6 digit code')}<div style="background:#D1D3D9;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center">${lbl('FROM MESSAGES')}${hb('482 913','win',CHIP+';background:#fff;width:100%')}${kb([['1','2','3'],['4','5','6'],['7','8','9']],k=>hb(k,'miss',KEY,'Typing works, but the code is already waiting above the keyboard.'))}</div>`)},
+
+ {t:'You said attached', p:'Catch the slip before it happens', src:'Gmail', task:'Email your essay to your professor.',
+  why:'Gmail reads your own words back to you. If you wrote "attached" and nothing is attached, it asks before sending. A tiny check that saves an awkward follow up.',
+  bad:(st)=>{ const mail = `<span style="${SM}">To: Prof. Rivera</span><strong>Essay draft</strong><span style="font-size:14px">Hi Professor, I have attached my essay draft. Thank you!</span>`;
+    if (st===0) return card2(`${mail}<div style="display:flex;justify-content:space-between;align-items:center">${hb('Send','miss',PRI,'Sent, with no essay attached. Now you get to write the "sorry, here it is" email.')}${hb('📎','next','background:none;border:0;font-size:14px;padding:2px;opacity:.5','File picker open.')}</div>`);
+    if (st===1) return card2(`${lbl('CHOOSE A FILE')}${['Reading_notes.pdf','Essay_draft.docx','Screenshot 2026.png'].map(f=>hb(f,f.startsWith('Essay')?'next':'miss',ROW,'Wrong file.')).join('')}`);
+    return card2(`${mail}<span style="${CHIP};display:inline-block;align-self:flex-start">📎 Essay_draft.docx</span>${hb('Send','win',PRI)}`); },
+  good:(st)=>{ const mail = `<span style="${SM}">To: Prof. Rivera</span><strong>Essay draft</strong><span style="font-size:14px">Hi Professor, I have <mark style="background:var(--mg2)">attached</mark> my essay draft. Thank you!</span>`;
+    if (st===0) return card2(`${mail}${hb('Send','next',PRI,'Gmail noticed you wrote "attached" but nothing is attached.')}`);
+    if (st===1) return card2(`<strong>Did you mean to attach files?</strong><span style="font-size:14px">You wrote "attached" in your message, but there are no files.</span><div style="display:flex;gap:10px;flex-wrap:wrap">${hb('Attach file','next',PRI,'It even suggests your most recent file.')}${hb('Send anyway','miss',SEC,'Sent without it. The warning tried!')}</div>`);
+    return card2(`${mail}<span style="${CHIP};display:inline-block;align-self:flex-start">📎 Essay_draft.docx</span>${hb('Send','win',PRI)}`); }},
+
+ {t:'Just type it', p:'Command palette', src:'Linear, Raycast and Superhuman', task:'Mark this task as Done.',
+  why:'Instead of remembering where a setting lives, you type what you want. Linear, Raycast and Superhuman built their speed on this one box. The menus still exist; you just never need to dig.',
+  bad:(st)=>{ const head = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:12px">ENG 142</span><span style="${SM}">In progress</span></div><strong>Fix the login bug</strong>`;
+    if (st===0) return card2(`${head}${LINES}<div style="display:flex;gap:6px;justify-content:flex-end">${hb('Assign','miss',SEC,'That assigns it to someone.')}${hb('Label','miss',SEC,'That adds a label.')}${hb('···','next',SEC,'A menu. Now find status.')}</div>`);
+    if (st===1) return card2(`${head}${['Edit','Copy link','Properties ›','Archive'].map(x=>hb(x,x.startsWith('Prop')?'next':'miss',ROW,'Not in '+x+'.')).join('')}`);
+    if (st===2) return card2(`${lbl('PROPERTIES')}${['Priority ›','Due date ›','Status ›','Project ›'].map(x=>hb(x,x.startsWith('Status')?'next':'miss',ROW,'Not '+x.replace(' ›','')+'.')).join('')}`);
+    return card2(`${lbl('STATUS')}${['Backlog','Todo','In progress','Done'].map(x=>hb(x,x==='Done'?'win':'miss',ROW,'That is '+x+'.')).join('')}`); },
+  good:(st)=> st===0 ? card2(`<div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:12px">ENG 142</span><span style="${SM}">In progress</span></div><strong>Fix the login bug</strong>${LINES}<div style="display:flex;justify-content:space-between;align-items:center"><span style="${SM}">Do anything</span>${hb('⌘ K','next',PRI,'The command box opens wherever you are. You typed "done".')}</div>`)
+    : card2(`${field('done|')}${hb('<span>Change status to Done</span><span class="mono" style="font-size:11px">ENTER</span>','win',ROW+';background:var(--sg2)')}${hb('Search tasks for "done"','miss',ROW,'That searches instead.')}${hb('Filter view by Done','miss',ROW,'That filters the list.')}`)},
+
+ {t:'Say it like a sentence', p:'Natural language input', src:'Fantastical', task:'Add "Lunch with Sam" on Friday at 1pm.',
+  why:'Fantastical turns a normal sentence into an event and shows how it read it before you save. You think in sentences, so the interface meets you there.',
+  bad:(st)=>{ if (st===0) return card2(`${lbl('NEW EVENT')}${field('Lunch with Sam')}${hb('<span>Date</span><span>Today ›</span>','next',ROW,'A date picker.')}${hb('<span>Time</span><span>12:00 PM ›</span>','miss',ROW,'Pick the date first.')}`);
+    if (st===1) return card2(`${lbl('DECEMBER')}<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px">${['M 8','T 9','W 10','T 11','F 12','S 13','S 14','M 15','T 16','W 17'].map(d=>hb(d,d==='F 12'?'next':'miss','background:#F5F5F5;border:0;border-radius:8px;font-size:12px;padding:8px 0;color:#111','That is not Friday. Single letters make T and S ambiguous.')).join('')}</div>`);
+    if (st===2) return card2(`${lbl('TIME')}${['12:30 PM','1:00 AM','1:00 PM','1:30 PM'].map(x=>hb(x,x==='1:00 PM'?'next':'miss',ROW,x==='1:00 AM'?'That is 1 in the morning. The spinner was on AM.':'Wrong time.')).join('')}`);
+    return card2(`${lbl('NEW EVENT')}<strong>Lunch with Sam</strong><span>Friday 12 Dec · 1:00 PM</span>${hb('Add event','win',PRI)}`); },
+  good:()=>card2(`${lbl('NEW EVENT')}${field('lunch with Sam fri 1pm')}<div style="background:var(--sg2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px"><strong>Lunch with Sam</strong><span style="font-size:14px">Friday 12 Dec · 1:00 to 2:00 PM</span></div>${hb('Add event','win',PRI)}`)},
+
+ {t:'Meet at the pin', p:'One shared exact spot', src:'Uber', task:'Meet your driver. The building has four sides.',
+  why:'Uber suggests an exact pickup point with a walking line, instead of just a street address. You and the driver are aiming at the same dot.',
+  bad:()=>card2(`<svg viewBox="0 0 200 110" style="width:100%;background:#EDEDED;border-radius:10px" aria-hidden="true"><rect x="70" y="30" width="60" height="50" fill="#C9C9C9"/><text x="100" y="60" font-size="9" text-anchor="middle" fill="#333">55 Fifth Ave</text></svg><span style="font-size:14px"><strong>Pickup:</strong> 55 Fifth Ave</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${['Front door','Side street','Corner','Back entrance'].map(x=>hb(x,x==='Side street'?'win':'miss',SEC+';font-size:13px;padding:8px','Your driver is on another side. An address could mean any of four sides.')).join('')}</div>`),
+  good:()=>card2(`<svg viewBox="0 0 200 110" style="width:100%;background:#EDEDED;border-radius:10px" aria-hidden="true"><rect x="70" y="30" width="60" height="50" fill="#C9C9C9"/><path d="M100 80 L100 92 L140 92" stroke="#111" stroke-width="2" stroke-dasharray="3 3" fill="none"/><circle cx="100" cy="80" r="4" fill="#111"/><circle cx="144" cy="92" r="7" fill="var(--sg)" stroke="#111" stroke-width="2"/></svg><span style="font-size:14px"><strong>Meet at:</strong> 13th St side, by the green awning · 1 min walk</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${['Front door','Side street','Corner','Back entrance'].map(x=>hb(x,x==='Side street'?'win':'miss',SEC+';font-size:13px;padding:8px'+(x==='Side street'?';background:var(--sg2)':''),'The pin says the 13th St side.')).join('')}</div>`)},
+
+ {t:'Just tell me when', p:'Do the maths for people', src:'Uber and Google Maps', task:'It is 8:24. Will you make your 9:00 class?',
+  why:'People do not want durations, they want to know when they get there. "Arrive 8:57" removes mental arithmetic at a stressful moment.',
+  bad:()=>card2(`<strong>Your ride</strong><span style="font-size:14px">Driver is 7 min away</span><span style="font-size:14px">Trip time: 26 min</span>${['Yes, with time to spare','Just barely','No, I will be late'].map(x=>hb(x,x==='Just barely'?'win':'miss',ROW,'Not quite. Add it up: 8:24, plus 7, plus 26, makes 8:57.')).join('')}`),
+  good:()=>card2(`<strong>Your ride</strong><span style="font-family:'Bricolage Grotesque';font-size:34px;font-weight:800;line-height:1">Arrive 8:57</span>${['Yes, with time to spare','Just barely','No, I will be late'].map(x=>hb(x,x==='Just barely'?'win':'miss',ROW,'Look again: arrive 8:57, class at 9:00.')).join('')}`)},
+
+ {t:'Best carriage', p:'Answer the next question early', src:'Citymapper', task:'Board the train so you step off right by the exit.',
+  why:'Citymapper tells you which part of the train to board, so the exit or transfer is right outside your door. It answers a question you had not asked yet.',
+  bad:()=>card2(`<strong>Get off at Union Sq</strong><span style="${SM}">Train arriving. Pick a carriage.</span><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px">${[1,2,3,4,5,6].map(n=>hb(n,n===1?'win':'miss','background:#F5F5F5;border:2px solid #111;border-radius:8px;padding:12px 0;font-weight:700;color:#111','You stepped off at the wrong end and walked the whole platform.')).join('')}</div><span style="${SM}">← front of train</span>`),
+  good:()=>card2(`<strong>Get off at Union Sq</strong><span style="font-size:14px;background:var(--sg2);border-radius:8px;padding:8px">Board at the <strong>front</strong>. The exit stairs are right outside.</span><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px">${[1,2,3,4,5,6].map(n=>hb(n===1?'1 ↑':n,n===1?'win':'miss',`background:${n===1?'var(--sg)':'#F5F5F5'};border:2px solid #111;border-radius:8px;padding:12px 0;font-weight:700;color:#111`,'The app said the front.')).join('')}</div><span style="${SM}">← front of train</span>`)},
+
+ {t:'The real total', p:'Show the price people pay', src:'Airbnb', task:'Book the cheapest stay for 3 nights.',
+  why:'Airbnb added an option to show the total price, fees included, right in search results. Comparing becomes honest and instant.',
+  bad:()=>card2(`${lbl('3 NIGHTS')}${[['Loft A','$89 night','A came to $467 at checkout, with a $140 cleaning fee.','miss'],['Studio B','$105 night','','win'],['Room C','$120 night','C came to $430 at checkout.','miss']].map(([n,p,m,h])=>hb(`<span><strong>${n}</strong></span><span>${p}</span>`,h,ROW,m)).join('')}<span style="${SM}">Fees shown at checkout</span>`),
+  good:()=>card2(`${lbl('3 NIGHTS · TOTAL BEFORE TAXES')}${[['Loft A','$467','miss'],['Studio B','$400','win'],['Room C','$430','miss']].map(([n,p,h])=>hb(`<span><strong>${n}</strong></span><span>${p} total</span>`,h,ROW,'Check the totals again.')).join('')}`)},
+
+ {t:'Who will this ping?', p:'Warn only when it matters', src:'Slack', task:'Ask your 4 group mates for the notes. It is 1am.',
+  why:'Slack checks how many people a mention will reach, and their local time, before it goes out. The warning only shows up when the stakes are high, so it never turns into noise.',
+  bad:(st)=>card2(`${lbl('# PARSONS CLASS · 340 MEMBERS')}${field(st?'@group4 does anyone have the notes?':'@channel does anyone have the notes?')}<div style="display:flex;gap:8px;justify-content:space-between">${st?'':hb('Edit','next',SEC,'You caught it yourself this time.')}${hb('Send',st?'win':'miss',PRI,'You just woke up 340 people. Nothing warned you.')}</div>`),
+  good:(st)=> st===0 ? card2(`${lbl('# PARSONS CLASS · 340 MEMBERS')}${field('@channel does anyone have the notes?')}${hb('Send','next',PRI,'Hold on, Slack has a question.')}`)
+    : card2(`<strong>Notify 340 people?</strong><span style="font-size:14px">@channel will notify 340 people in 4 time zones. It is 1:04 AM for most of them.</span>${hb('Message @group4 instead','win',PRI)}${hb('Send anyway','miss',SEC,'Sent. You were warned.')}`)},
+
+ {t:'Read it back', p:'Format input the way people read it', src:'Stripe Checkout', task:'Your card says 4242 4242 4242 4224. Did you type it right?',
+  why:'Stripe groups card numbers in fours, like the card in your hand, and spots the brand as you type. Matching the physical format makes mistakes jump out.',
+  bad:()=>card2(`${lbl('CARD NUMBER')}${field('<span class="mono">4242424242244242</span>')}<div style="display:flex;gap:10px;flex-wrap:wrap">${hb('Looks right, pay','miss',PRI,'Declined. Digits were swapped, but sixteen digits in a row are nearly impossible to check.')}${hb('Fix the number','win',SEC)}</div>`),
+  good:()=>card2(`${lbl('CARD NUMBER')}${field('<span style="display:flex;justify-content:space-between"><span class="mono">4242 4242 4224 4242</span><span style="font-size:11px;background:#111;color:#fff;border-radius:4px;padding:2px 6px">VISA</span></span>')}<div style="display:flex;gap:10px;flex-wrap:wrap">${hb('Looks right, pay','miss',PRI,'Compare the last two groups with your card.')}${hb('Fix the number','win',SEC)}</div>`)},
+
+ {t:'Skip intro', p:'The right button at the right moment', src:'Netflix', task:'Skip the opening credits and start the episode.',
+  why:'The Skip Intro button only appears while the intro plays, exactly when you want it, then disappears. Timing is part of the interface.',
+  bad:(st)=>card2(`<div style="background:#111;color:#fff;border-radius:10px;height:110px;display:flex;align-items:center;justify-content:center;font-size:13px">Opening credits · ${60-st*12}s left</div><div style="height:4px;background:#ddd;border-radius:2px"><div style="width:${10+st*16}%;height:4px;background:#111;border-radius:2px"></div></div><div style="display:flex;justify-content:center;gap:10px">${hb('« 10','miss',SEC,'Wrong way.')}${hb('Pause','miss',SEC,'Paused. The credits are still waiting.')}${hb('10 »',st>=4?'win':'next',SEC,'Skipped 10 seconds. Keep tapping.')}</div>`),
+  good:()=>card2(`<div style="background:#111;color:#fff;border-radius:10px;height:110px;position:relative;display:flex;align-items:center;justify-content:center;font-size:13px">Opening credits · 60s left${hb('Skip intro','win','position:absolute;right:10px;bottom:10px;background:#fff;color:#111;border:0;border-radius:6px;padding:8px 12px;font-weight:700')}</div><div style="height:4px;background:#ddd;border-radius:2px"><div style="width:10%;height:4px;background:#111;border-radius:2px"></div></div><div style="display:flex;justify-content:center;gap:10px">${hb('« 10','miss',SEC,'Wrong way.')}${hb('Pause','miss',SEC,'Paused.')}${hb('10 »','miss',SEC,'That works, slowly. Look at the corner of the video.')}</div>`)},
+
+ {t:'Status at a glance', p:'Put status where people already look', src:'Apple Live Activities', task:'Check when your food arrives, without leaving your game.',
+  why:'Live Activities put the one number you care about on the lock screen and in the Dynamic Island. No unlocking, no app, no ads in between.',
+  bad:(st)=>{ if (st===0) return card2(`<div style="background:#2a2a2a;color:#fff;border-radius:10px;height:120px;display:flex;align-items:center;justify-content:center">Level 7 · Puzzle game</div>${hb('Leave the game','next',SEC,'Your game paused. Now find the food app.')}`);
+    if (st===1) return card2(`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${['Maps','Mail','Dishly','Notes','Music','Photos','Bank','Clock'].map(a=>hb(`<span style="font-size:11px">${a}</span>`,a==='Dishly'?'next':'miss','background:#F5F5F5;border:0;border-radius:12px;height:54px;color:#111','Not the food app.')).join('')}</div>`);
+    if (st===2) return card2(`<div style="background:var(--mg2);border-radius:10px;padding:24px;text-align:center;font-weight:700">50% off sushi tonight!</div>${hb('Close ad','next',SEC,'Now find your order.')}`);
+    if (st===3) return card2(`<strong>Dishly</strong>${LINES}<div style="display:flex;justify-content:space-around">${['Home','Orders','Account'].map(x=>hb(x,x==='Orders'?'next':'miss',SEC+';padding:8px 12px',x+' is not it.')).join('')}</div>`);
+    return card2(`<strong>Your order</strong><span style="font-size:22px;font-weight:800">Arriving 7:42</span>${hb('Got it, back to the game','win',PRI)}`); },
+  good:()=>card2(`<div style="background:#2a2a2a;color:#fff;border-radius:10px;height:140px;position:relative;display:flex;align-items:center;justify-content:center">${hb('🛵 Arriving 7:42','win','position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700')}Level 7 · Puzzle game</div>${hb('Leave the game','miss',SEC,'No need. Look at the top of the screen.')}`)},
+
+ {t:'Where did I park?', p:'Remember for people', src:'Apple Maps', task:'Find your car in a huge parking lot.',
+  why:'When your iPhone disconnects from your car, Apple Maps can quietly drop a Parked Car pin. You did nothing, and it still remembered.',
+  bad:()=>card2(`<strong>Lot P3</strong><span style="${SM}">Which row did you park in?</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${['Row A','Row B','Row C','Row D','Row E','Row F'].map(r=>hb(r,r==='Row D'?'win':'miss',SEC+';padding:10px 0','Not here. Nobody wrote it down.')).join('')}</div>`),
+  good:()=>card2(`<svg viewBox="0 0 200 90" style="width:100%;background:#EDEDED;border-radius:10px" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<rect x="${12+i*31}" y="15" width="24" height="60" fill="#D7D7D7"/><text x="${24+i*31}" y="86" font-size="8" text-anchor="middle" fill="#333">${'ABCDEF'[i]}</text>`).join('')}<circle cx="117" cy="40" r="8" fill="var(--sg)" stroke="#111" stroke-width="2"/></svg><span style="font-size:14px"><strong>Parked car</strong> · saved automatically</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${['Row A','Row B','Row C','Row D','Row E','Row F'].map(r=>hb(r,r==='Row D'?'win':'miss',SEC+';padding:10px 0'+(r==='Row D'?';background:var(--sg2)':''),'Check the pin.')).join('')}</div>`)},
+
+ {t:'Always saved', p:'Remove the task entirely', src:'Google Docs', task:'Close your essay without losing any work.',
+  why:'Google Docs saves every change as you type and says so quietly in the header. Saving stops being a task, so it can never be forgotten.',
+  bad:(st)=> st===0 ? card2(`<strong>Essay.docx</strong>${LINES}${LINES}${hb('Close','next',SEC,'A question appears.')}`)
+    : card2(`<strong style="font-size:15px">Do you want to save the changes you made to Essay.docx?</strong><span style="${SM}">Your changes will be lost if you do not save them.</span><div style="display:flex;gap:6px;justify-content:flex-end">${hb("Don't Save",'miss','background:#eee;border:0;border-radius:6px;padding:8px 10px;font-size:13px;color:#111','Gone. An hour of edits, one tap.')}${hb('Cancel','miss','background:#eee;border:0;border-radius:6px;padding:8px 10px;font-size:13px;color:#111','Still open. Try again.')}${hb('Save','win','background:#eee;border:0;border-radius:6px;padding:8px 10px;font-size:13px;color:#111')}</div>`),
+  good:()=>card2(`<div style="display:flex;justify-content:space-between;align-items:center"><strong>Essay</strong><span style="${SM}">Saved to Drive · just now</span></div>${LINES}${LINES}${hb('Close','win',SEC)}`)},
+
+ {t:'Two clocks', p:'Show both sides', src:'Notion Calendar', task:'Book a call at 10:00 AM London time. You are in New York.',
+  why:'Notion Calendar can show a second time zone next to yours, so you read the answer instead of calculating it.',
+  bad:()=>card2(`${lbl('YOUR CALENDAR · NEW YORK')}${['5:00 AM','10:00 AM','2:00 PM','3:00 PM'].map(x=>hb(x,x==='5:00 AM'?'win':'miss',ROW,'That is not 10 AM in London. London is 5 hours ahead.')).join('')}`),
+  good:()=>card2(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${lbl('NEW YORK')}${lbl('LONDON')}</div>${[['5:00 AM','10:00 AM'],['10:00 AM','3:00 PM'],['2:00 PM','7:00 PM'],['3:00 PM','8:00 PM']].map(([a,b])=>hb(`<span>${a}</span><span style="color:#595959">${b}</span>`,a==='5:00 AM'?'win':'miss',ROW,'Read the London column.')).join('')}`)},
+
+ {t:'What is this charge?', p:'Human names, not codes', src:'Monzo', task:'Find the coffee you bought this morning.',
+  why:'Monzo turns the cryptic text from the payment network into real names and logos. A statement you can read at a glance.',
+  bad:()=>card2(`${lbl('TODAY')}${[['AMZN MKTP US*2K4L1','$23.18'],['TST* JOES 8821','$12.40'],['SQ *BLUE BTL 0412 NY','$5.75'],['PAYPAL *XGRT 40293','$9.99']].map(([n,v])=>hb(`<span class="mono" style="font-size:11px">${n}</span><span>${v}</span>`,n.startsWith('SQ')?'win':'miss',ROW,'Not the coffee. Which code was it?')).join('')}`),
+  good:()=>card2(`${lbl('TODAY')}${[['📦','Amazon','$23.18'],['🍔','Joe\'s Burgers','$12.40'],['☕','Blue Bottle Coffee · 8:12 AM','$5.75'],['🎵','Music subscription','$9.99']].map(([i,n,v])=>hb(`<span>${i} ${n}</span><span>${v}</span>`,n.startsWith('Blue')?'win':'miss',ROW,'That is '+n+'.')).join('')}`)},
+
+ {t:'Did you mean', p:'Forgive mistakes', src:'Google Search', task:'Find the Bauhaus art school. You typed "bauhuas".',
+  why:'Google quietly fixes the spelling and still lets you undo the fix. The system absorbs the mistake instead of blaming you.',
+  bad:(st)=> st===0 ? card2(`${field('bauhuas')}<strong>No results found for "bauhuas".</strong><span style="${SM}">Check your spelling or try different keywords.</span>${hb('Try again','next',SEC,'Your guess at the spelling?')}`)
+    : card2(`${lbl('RETYPE IT')}${['bahaus','bauhous','bauhaus'].map(x=>hb(x,x==='bauhaus'?'win':'miss',ROW,'No results for "'+x+'" either.')).join('')}`),
+  good:()=>card2(`${field('bauhuas')}<span style="font-size:14px">Showing results for <strong><em>bauhaus</em></strong></span><span style="${SM}">Search instead for bauhuas</span>${hb('<span><strong>Bauhaus</strong><br><span style="font-size:12px">Art and design school, founded 1919</span></span>','win',ROW)}`)},
+
+ {t:'Which lane?', p:'Show, do not just tell', src:'Google Maps', task:'Take exit 14B. Pick your lane.',
+  why:'Lane guidance draws the lanes as arrows and highlights the ones you need. A picture of the road beats a sentence about it at 60 miles an hour.',
+  bad:()=>card2(`<strong>In 500 ft, take exit 14B toward Midtown</strong><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#555;padding:8px;border-radius:10px">${[1,2,3,4].map(n=>hb('Lane '+n,n===3?'win':'miss','background:#777;color:#fff;border:0;border-radius:6px;padding:16px 0;font-size:12px','That lane splits off to 14A. Words alone cannot show which lane goes where.')).join('')}</div>`),
+  good:()=>card2(`<strong>In 500 ft, take exit 14B toward Midtown</strong><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#555;padding:8px;border-radius:10px">${['↑','↑','↗','↘'].map((a,i)=>hb(`<span style="font-size:22px">${a}</span>`,i===2?'win':'miss',`background:${i===2?'var(--sg)':'#777'};color:${i===2?'#111':'#fff'};border:0;border-radius:6px;padding:10px 0`,'Follow the highlighted arrow.')).join('')}</div>`)},
+
+ {t:'The Screener', p:'Let people decide once', src:'HEY email', task:'Stop a new newsletter from ever reaching your inbox.',
+  why:'In HEY, the first email from any new sender waits in the Screener. One yes or no decides it forever, so you never wade through unsubscribe pages.',
+  bad:(st)=>{ if (st===0) return card2(`${lbl('INBOX')}${hb('<span><strong>Shoply</strong> · 30% off this week only!</span>','next',ROW,'Opened it.')}${hb('<span>Prof. Rivera · Feedback</span>','miss',ROW,'That one you want.')}`);
+    if (st===1) return card2(`<strong>30% off this week only!</strong>${LINES}${LINES}${LINES}${hb('Scroll to the bottom','next',SEC,'Somewhere down here...')}`);
+    if (st===2) return card2(`<span style="font-size:10px;color:#999">© Shoply Inc. · Privacy · Terms · ${hb('unsubscribe','next',TINY,'A whole web page for it.')} · Preferences</span>`,'Not that. The link is in the fine print.');
+    return card2(`<strong>Are you sure? We will miss you 😢</strong><div style="display:flex;flex-direction:column;gap:8px">${hb('Stay subscribed','miss',PRI,'That kept you subscribed. The big button was the wrong one.')}${hb('Unsubscribe','win','background:none;border:0;color:#777;font-size:12px;text-decoration:underline')}</div>`); },
+  good:()=>card2(`${lbl('THE SCREENER')}<span style="font-size:14px"><strong>news@shoply.com</strong> wants to email you for the first time.</span><div style="display:flex;gap:10px;flex-wrap:wrap">${hb('Yes, let them in','miss',SEC,'Now they are in your inbox.')}${hb('No, screen out','win',PRI)}</div>`)},
+
+ {t:'The right keyboard', p:'Match the keyboard to the field', src:'Well built mobile forms', task:'Type your ZIP code: 10011.',
+  why:'One small setting on a field tells the phone to show a number pad. Nobody notices it, which is exactly the point.',
+  bad:(st)=>{ const typed='10011'.slice(0,Math.max(0,st-1));
+    if (st===0) return card2(`${lbl('ZIP CODE')}${field('','')}${kb([['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l'],['123','z','x','c','v','b','n','m']],k=>hb(k,k==='123'?'next':'miss',KEY+(k==='123'?';font-size:11px':''),'That is a letter. ZIP codes are numbers.'))}`);
+    return card2(`${lbl('ZIP CODE')}${field(typed)}${kb([['1','2','3','4','5','6','7','8','9','0'],['-','/',':',';','(',')','$','&','@'],['ABC','.',',','?','!',"'"]],k=>{ const need='10011'[st-1]; return hb(k,k===need?(st===5?'win':'next'):'miss',KEY+';font-size:12px',k===need?'':'Wrong key. The keys are tiny on this layout.'); })}`); },
+  good:(st)=>{ const typed='10011'.slice(0,st);
+    return card2(`${lbl('ZIP CODE')}${field(typed)}${kb([['1','2','3'],['4','5','6'],['7','8','9'],['','0','⌫']],k=>{ if(!k) return '<span></span>'; const need='10011'[st]; return hb(k,k===need?(st===4?'win':'next'):'miss',KEY+';font-size:18px;padding:12px 0',k===need?'':'Wrong digit. Type 10011.'); })}`); }},
+
+ {t:'Where is my plane?', p:'Show the cause, not just the status', src:'Flighty', task:'Your flight leaves at 3:40. Should you rush to the airport?',
+  why:'Flighty tracks the actual plane assigned to your flight. If it is late getting to you, you know your departure will slip, often before the airline says so.',
+  bad:()=>card2(`<strong>Flight 212 · New York to Austin</strong><span style="font-size:22px;font-weight:800">On time</span><span style="${SM}">Departs 3:40 PM</span><div style="display:flex;gap:10px;flex-wrap:wrap">${hb('Rush, it is on time','miss',PRI,'You rushed, then waited 50 minutes. The plane was still in Chicago.')}${hb('Take my time','win',SEC)}</div>`),
+  good:()=>card2(`<strong>Flight 212 · New York to Austin</strong><span style="font-size:14px;background:var(--mg2);border-radius:8px;padding:8px"><strong>Where is my plane?</strong> Your aircraft is still in Chicago. It lands here at 3:55, so expect a late departure.</span><div style="display:flex;gap:10px;flex-wrap:wrap">${hb('Rush, it is on time','miss',PRI,'Look where the plane is.')}${hb('Take my time','win',SEC)}</div>`)},
+
+ {t:'Exactly 50', p:'Say exactly what will happen', src:'Wise', task:'Send your friend in Paris exactly €50.',
+  why:'Wise shows the fee, the rate, the exact amount that arrives and when, before you press send. No guessing, no surprise deductions.',
+  bad:()=>card2(`${lbl('INTERNATIONAL TRANSFER')}<span style="${SM}">Exchange rate and fees applied at processing. Recipient bank may charge additional fees.</span>${[['$54.00','Your friend got €46.10.'],['$56.00','Your friend got €47.85.'],['$59.00','']].map(([v,m])=>hb(`<span>Send ${v}</span><span>›</span>`,m?'miss':'win',ROW,m+' You could not know beforehand.')).join('')}`),
+  good:()=>card2(`${lbl('YOU SEND')}<span style="font-size:22px;font-weight:800">$57.20</span><span style="font-size:13px">Fee $1.20 · Rate 1 USD = 0.8929 EUR</span>${lbl('THEY RECEIVE')}<span style="font-size:22px;font-weight:800">€50.00</span><span style="${SM}">Should arrive by Thursday</span>${hb('Send','win',PRI)}`)},
+
+ {t:'Flour on your hands', p:'Design for the real situation', src:'Recipe apps like Mela', task:'Read the next step while your hands are covered in flour.',
+  why:'A cook mode keeps the screen awake and shows one step at a time in huge text, with timers built in. It is designed for the moment your hands are busy.',
+  bad:(st)=>{ if (st===0) return card2(`<div style="background:#111;color:#fff;border-radius:10px;height:110px;display:flex;align-items:center;justify-content:center">🔒 Screen locked</div>${hb('Face ID','miss',SEC,'Face ID failed. There is flour on your face too.')}${hb('Type passcode','next',SEC,'Flour all over the screen. Unlocked.')}`);
+    if (st===1) return card2(`<strong>My grandmother\'s bread</strong>${LINES}${LINES}${LINES}${hb('Scroll past the life story','next',SEC,'Still scrolling...')}`);
+    return card2(`${lbl('METHOD')}${['1. Mix the yeast','2. Rest 10 min','3. Add the salt','4. Fold in the flour','5. Knead'].map((s,i)=>hb(`<span style="font-size:11px">${s}</span>`,i===3?'win':'miss','background:none;border:0;text-align:left;padding:2px 0;color:#111;min-height:0','Wrong step. The text is tiny and you are guessing.')).join('')}`); },
+  good:()=>card2(`${lbl('COOK MODE · STEP 4 OF 7 · SCREEN STAYS ON')}<span style="font-family:'Bricolage Grotesque';font-size:30px;font-weight:800;line-height:1.1">Fold in the flour.</span><span style="${CHIP};display:inline-block;align-self:flex-start">⏱ 12:00</span>${hb('Got it','win',PRI+';width:100%;padding:18px')}`)}
+];
+const DM = {i:0, mode:'bad', miss:0, step:0, msg:''};
+function demosHub(){
+  const cs = ['mg','wh','sg'];
+  return `<section class="band"><a href="#home" style="font-size:15px">Back to the arcade</a>
+    <h1 style="font-size:clamp(40px,6vw,72px);margin:14px 0">More interface demos</h1>
+    <p class="lede" style="margin:0 0 6px">These ${DEMOS.length} demos are not examples from our class discussions. They are extra examples of interface design, many of them small or almost invisible choices, borrowed from Apple, Google and Uber and from smaller, beautifully designed apps like Linear, Citymapper, Flighty and Monzo.</p>
+    <p style="margin:0 0 24px;color:var(--mut)">Same rules as the arcade: try the bad version first, then flip to the good one. Notice how little the good version asks of you.</p>
+    <div class="carts">${DEMOS.map((d,i)=>`<a class="cart c-${cs[i%3]}" style="min-height:200px" href="#demo-${i+1}"><span class="mono">DEMO ${String(i+1).padStart(2,'0')} · ${esc(d.p.toUpperCase())}</span><h2>${esc(d.t)}</h2><p>${esc(d.task)}</p><span class="mono" style="font-size:11px;margin-top:auto">SEEN IN: ${esc(d.src.toUpperCase())}</span></a>`).join('')}</div></section>`;
+}
+function demoPage(n){
+  const d = DEMOS[n-1]; if (!d) return demosHub();
+  if (DM.i !== n){ DM.i = n; DM.mode='bad'; DM.miss=0; DM.step=0; DM.msg='Start with the bad version.'; }
+  const stage = (DM.mode==='bad' ? d.bad : d.good)(DM.step);
+  const nav = `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${n>1?`<a href="#demo-${n-1}">Previous demo</a>`:'<span></span>'}${n<DEMOS.length?`<a href="#demo-${n+1}">Next demo</a>`:''}</div>`;
+  return `<section class="band game"><div style="display:flex;flex-direction:column;gap:18px">
+    <a href="#more-demos" style="font-size:15px">Back to all demos</a>
+    <span class="mono" style="color:var(--sg2)">DEMO ${String(n).padStart(2,'0')} · ${esc(d.p.toUpperCase())}</span>
+    <h1>${esc(d.t)}</h1><p class="mono" style="margin:0;font-size:13px;color:var(--mut)">SEEN IN: ${esc(d.src.toUpperCase())}</p><div class="task">${esc(d.task)}</div>
+    <div class="seg" role="group" aria-label="Version"><button data-act="dm-bad" aria-pressed="${DM.mode==='bad'}">Bad version</button><button data-act="dm-good" aria-pressed="${DM.mode==='good'}">Good version</button></div>
+    <div class="msg" aria-live="polite"><b>WHAT JUST HAPPENED</b>${esc(DM.msg)}</div>
+    <p class="mono" style="font-size:16px;margin:0">MISSED TAPS: ${DM.miss}</p>${nav}</div>
+    <div class="stage" id="stage">${stage}</div></section>`;
+}
+
 /* ---------- router ---------- */
 const PAGES = {home, library, compare, essay, 'play-door':g1, 'play-declutter':g2, 'play-sort':g3, 'play-icons':g4, 'play-menu':g5, 'play-stove':g6};
 function route(focus){
   let h = (location.hash||'#home').slice(1); let html, nav = h;
   const m = h.match(/^r-(\d+)$/), lm = h.match(/^library-(\d)$/);
-  if (m) { html = response(+m[1]); nav = 'library'; }
+  const dm = h.match(/^demo-(\d+)$/);
+  if (dm) { html = demoPage(+dm[1]); nav = 'home'; }
+  else if (h==='more-demos') { html = demosHub(); nav = 'home'; }
+  else if (m) { html = response(+m[1]); nav = 'library'; }
   else if (lm) { LIB.t = +lm[1]; LIB.q = ''; LIB.w = 'all'; html = library(); nav = 'library'; }
   else if (PAGES[h]) { html = PAGES[h](); if (h.startsWith('play-')) nav = 'home'; }
   else { html = home(); nav = 'home'; }
@@ -429,19 +663,27 @@ const rerender = () => route(false);
 const stage = html => { const s = $('#stage'); if (s) s.innerHTML = html; };
 
 document.addEventListener('click', e => {
+  const hit = e.target.closest('#stage [data-hit]');
+  if (hit && /^#demo-/.test(location.hash)) { const d = DEMOS[DM.i-1], k = hit.dataset.hit;
+    if (k==='win') { DM.msg = DM.mode==='bad' ? 'Done, after '+DM.miss+' missed '+(DM.miss===1?'tap':'taps')+'. Now flip to the good version and try again.' : (DM.miss?'Done. ':'Done, first try. ')+d.why; }
+    else if (k==='next') { DM.step++; DM.msg = hit.dataset.msg || 'Getting closer...'; }
+    else if (k==='trap') { DM.miss++; DM.step++; DM.msg = hit.dataset.msg || 'Missed.'; }
+    else { DM.miss++; DM.msg = hit.dataset.msg || 'Missed.'; }
+    rerender(); return; }
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
-  if (a==='g1-bad'||a==='g1-good'){ G1.mode = a==='g1-bad'?'bad':'good'; G1.msg = G1.mode==='bad'?'Back to the bad door. Where would you click to save?':'Now the good door. Same task. Notice how fast you find it.'; rerender(); }
+  if (a==='g1-bad'||a==='g1-good'){ G1.mode = a==='g1-bad'?'bad':'good'; G1.menu=false; G1.trap=0; G1.msg = G1.mode==='bad'?'Back to the bad door. Where would you click to save?':'Now the good door. Same task. Notice how fast you find it.'; rerender(); }
   else if (a==='g1-done'){ G1.guesses++; G1.msg='Nothing happened. Was "done" a button or just a word? You could not tell.'; rerender(); }
-  else if (a==='g1-dots'){ G1.guesses++; G1.msg='Save was hiding behind the dots. You had to guess, like a door that needs a PUSH sign.'; rerender(); }
+  else if (a==='g1-dots'){ G1.guesses++; G1.menu=!G1.menu; G1.msg= G1.menu ? 'A hidden menu. Save was in here the whole time.' : 'Menu closed.'; rerender(); }
+  else if (a==='g1-msave'){ G1.guesses++; G1.menu=false; G1.msg='Saved, after '+G1.guesses+' guesses. Now flip to the good door and save it again.'; rerender(); }
   else if (a==='g1-save'){ G1.msg='Saved, first try. The button said what it does and looked pressable.'; markPlayed('door'); rerender(); }
   else if (a==='g1-undo'){ G1.msg='Undone. Knowing you can go back makes it safe to explore. Simrin\'s excerpt calls this forgiveness.'; rerender(); }
   else if (a==='g2-rm'){ const it = G2_ITEMS.find(i=>i.id===b.dataset.id); G2.gone.push(it.id);
-    if (it.clutter) G2.msg = 'Gone. "'+it.label+'" was not helping anyone write.'; else G2.msg = 'Too far! Removing that hurts, because '+it.need+'. Simple is not empty. Use undo to put it back.';
+    if (it.clutter) G2.msg = 'Gone. '+it.clutter; else G2.msg = 'Too far! "'+it.label+'" matters, because '+it.need+'. Simple is not empty. Use undo to put it back.';
     const left = G2_ITEMS.filter(i=>i.clutter && !G2.gone.includes(i.id)).length, broke = G2_ITEMS.some(i=>!i.clutter && G2.gone.includes(i.id));
-    G2.won = left===0 && !broke; if (G2.won){ G2.msg='Clean and still useful: title, text, save and undo. That is simple, not minimal.'; markPlayed('declutter'); } rerender(); }
-  else if (a==='g2-undo'){ const id = G2.gone.pop(); G2.won=false; G2.msg = 'Put back. Being able to undo is what makes it safe to experiment.'; rerender(); }
-  else if (a==='g2-reset'){ G2.gone=[]; G2.won=false; G2.msg='Tap anything that does not help you write and save your essay.'; rerender(); }
+    G2.won = left===0 && !broke; if (G2.won){ G2.msg='Clean and still useful: your session, the join button, homework, your tutor and help. That is simple, not minimal.'; markPlayed('declutter'); } rerender(); }
+  else if (a==='g2-undo'){ G2.gone.pop(); G2.won=false; G2.msg = 'Put back. Being able to undo is what makes it safe to experiment.'; rerender(); }
+  else if (a==='g2-reset'){ G2.gone=[]; G2.won=false; G2.msg='You opened the app to join today\'s lesson. Tap anything that does not help with that.'; rerender(); }
   else if (a==='g3-pick'){ const w = G3_WORDS[G3.i]; const ok = b.dataset.v===w[1]; if (ok) G3.score++; G3.last = (ok?'Yes! ':'No, ')+w[0]+' is on the '+w[1].toUpperCase()+' list.'; G3.i++; if (G3.i>=G3_WORDS.length) markPlayed('sort'); rerender(); }
   else if (a==='g3-reset'){ G3.i=0; G3.score=0; G3.last=''; rerender(); }
   else if (a==='g4-pick'){ G4S.pick = +b.dataset.k; if (G4S.pick===G4[G4S.i].a) G4S.score++; rerender(); }
@@ -453,6 +695,7 @@ document.addEventListener('click', e => {
   else if (a==='st-knob'){ ST.lit = +b.dataset.b; ST.tries++; if (ST.lit===1) markPlayed('stove'); rerender(); }
   else if (a==='st-row'||a==='st-map'){ ST.mode = a==='st-row'?'row':'map'; ST.lit=null; ST.tries=0; rerender(); }
   else if (a==='st-reset'){ ST.lit=null; ST.tries=0; rerender(); }
+  else if (a==='dm-bad'||a==='dm-good'){ DM.mode = a==='dm-bad'?'bad':'good'; DM.miss=0; DM.step=0; DM.msg = DM.mode==='bad'?'Back to the bad version.':'Now the good version. Same task.'; rerender(); }
   else if (a==='lib-t'){ LIB.t = +b.dataset.t; if (location.hash.startsWith('#library-')) { history.replaceState(null,'','#library'); } rerender(); }
   else if (a==='lib-w'){ LIB.w = b.dataset.w; rerender(); }
   else if (a==='lib-clear'){ LIB.t=0; LIB.w='all'; LIB.q=''; rerender(); }
